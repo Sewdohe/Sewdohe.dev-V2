@@ -18,7 +18,7 @@ const blog = defineCollection({
 });
 
 const projects = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
+	// Load Markdown and MDX files in the `src/content/projects/` directory.
 	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
@@ -30,7 +30,8 @@ const projects = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
-			repo: z.url()
+			repo: z.url().optional(),
+			tags: z.array(z.string()).optional(),
 		}),
 });
 

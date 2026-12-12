@@ -1,9 +1,8 @@
 ---
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DailyVisitors from "../components/DailyVisitors";
-import Prose from "../components/Prose.astro";
 import ImageWithLink from "../components/ImageWithLink.astro";
 
 const projects = (await getCollection("projects")).sort(
@@ -14,28 +13,100 @@ const blog = (await getCollection("blog")).sort(
 );
 ---
 
-
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <h1 class="font-montserrat text-[2.3rem] font-extrabold">Sewdohe.dev</h1>
-  <DailyVisitors client:load />
-  <Prose>
-    <p>
-      Welcome to my little slice of the internet! Glad you stopped by! Not
-      alot to see here as of now - I'm working on this new website!!
+  <section class="py-4 md:py-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-(--wave-aqua-2) mb-3">
+      Available for local business builds &amp; IT / dev roles
     </p>
-    <p>
-      I was previously using an Astro template website that allowed me to
-      author posts using Obsidian - but template code was quite complicated,
-      and I'd like to just <b>build</b> my website from scratch again. Easier for
-      me to add features and customize! There's quite nothing like a hand-built
-      site ❤️ They are getting more and more rare these days!
+    <h1 class="font-montserrat text-4xl md:text-5xl font-extrabold leading-tight text-(--text-primary) mb-4">
+      Fast websites, custom software, and reliable Linux systems.
+    </h1>
+    <p class="text-lg text-(--text-secondary) max-w-2xl mb-6">
+      I'm Josh (Sewdohe). I build lean, mobile-ready websites for local businesses,
+      ship full-stack and Rust tools, and run self-hosted Linux infrastructure behind
+      reverse-proxied VPS tunnels.
     </p>
-  </Prose>
+    <div class="flex flex-wrap items-center gap-4 mb-6">
+      <a
+        href={`mailto:${CONTACT_EMAIL}?subject=Project%20or%20IT%20Inquiry`}
+        class="inline-flex items-center justify-center rounded-lg bg-(--crystal-blue) px-5 py-3 text-base font-bold text-(--sumi-ink-0) no-underline hover:opacity-90 transition"
+      >
+        Email {CONTACT_EMAIL}
+      </a>
+      <a
+        href="/projects"
+        class="inline-flex items-center justify-center rounded-lg border border-(--border-strong) bg-(--bg-surface) px-5 py-3 text-base font-semibold text-(--text-primary) no-underline hover:bg-(--bg-surface-hover) transition"
+      >
+        See My Work
+      </a>
+    </div>
+    <div class="text-sm text-(--text-muted)">
+      <DailyVisitors client:load />
+    </div>
+  </section>
+
   <hr />
-  <section class="flex flex-col md:flex-row gap-6">
+
+  <section id="services" class="scroll-mt-24">
+    <h2 class="font-montserrat font-extrabold text-2xl md:text-3xl text-(--text-primary) mb-2">
+      What I Build &amp; Fix
+    </h2>
+    <p class="text-(--text-secondary) text-base mb-6">
+      Straightforward pricing, zero bloat, and direct communication with the person doing the work.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-(--spring-green) mb-2">
+          Web Development
+        </p>
+        <h3 class="font-montserrat text-xl font-bold text-(--text-primary) mb-2">
+          Small Business Websites
+        </h3>
+        <p class="text-sm text-(--text-secondary) leading-relaxed">
+          Fast, mobile-first sites for local shops, trades, and service businesses.
+          Built to load instantly, rank cleanly on Google, and turn visitors into calls.
+        </p>
+      </div>
+      <div class="rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-(--crystal-blue) mb-2">
+          Software Engineering
+        </p>
+        <h3 class="font-montserrat text-xl font-bold text-(--text-primary) mb-2">
+          Custom Apps &amp; Tools
+        </h3>
+        <p class="text-sm text-(--text-secondary) leading-relaxed">
+          Internal dashboards, cross-platform desktop/mobile utilities, and automation
+          built with TypeScript, Astro, SvelteKit, Tauri, and Rust.
+        </p>
+      </div>
+      <div class="rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-(--carp-yellow) mb-2">
+          IT &amp; Self-Hosting
+        </p>
+        <h3 class="font-montserrat text-xl font-bold text-(--text-primary) mb-2">
+          Linux, Networking &amp; Care
+        </h3>
+        <p class="text-sm text-(--text-secondary) leading-relaxed">
+          VPS deployment, reverse proxies, DNS/SSL setup, ongoing website maintenance,
+          and practical troubleshooting without enterprise runaround.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
     <div>
-      <h1 class="font-montserrat font-extrabold text-[1.8rem]">Latest Projects</h1>
-      <ul>
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="font-montserrat font-extrabold text-2xl text-(--text-primary)">
+          Featured Projects
+        </h2>
+        <a href="/projects" class="text-sm text-(--crystal-blue) hover:underline">
+          View all &rarr;
+        </a>
+      </div>
+      <ul class="space-y-5 list-none p-0 m-0">
         {
           projects.map((project) => (
             <ImageWithLink type="projects" {...project} />
@@ -44,14 +115,43 @@ const blog = (await getCollection("blog")).sort(
       </ul>
     </div>
     <div>
-      <h1 class="font-montserrat font-extrabold text-[1.8rem]">Latest Blog Posts</h1>
-      <ul>
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="font-montserrat font-extrabold text-2xl text-(--text-primary)">
+          Latest Writing
+        </h2>
+        <a href="/blog" class="text-sm text-(--crystal-blue) hover:underline">
+          View all &rarr;
+        </a>
+      </div>
+      <ul class="space-y-5 list-none p-0 m-0">
         {
-          blog.map((blog) => (
-            <ImageWithLink type="blog" {...blog} />
+          blog.map((post) => (
+            <ImageWithLink type="blog" {...post} />
           ))
         }
       </ul>
     </div>
+  </section>
+
+  <hr />
+
+  <section
+    id="contact"
+    class="rounded-2xl border border-(--border-strong) bg-(--bg-surface) p-6 md:p-8 text-center scroll-mt-24"
+  >
+    <h2 class="font-montserrat text-2xl md:text-3xl font-extrabold text-(--text-primary) mb-3">
+      Need a site built or an IT problem solved?
+    </h2>
+    <p class="text-base text-(--text-secondary) max-w-xl mx-auto mb-6">
+      Whether you run a local business that needs a modern website or you're hiring
+      for a hands-on IT, systems, or developer role, send me a note and I'll get
+      back to you the same day.
+    </p>
+    <a
+      href={`mailto:${CONTACT_EMAIL}?subject=Let%27s%20Work%20Together`}
+      class="inline-flex items-center justify-center rounded-lg bg-(--crystal-blue) px-6 py-3 text-base font-bold text-(--sumi-ink-0) no-underline hover:opacity-90 transition"
+    >
+      {CONTACT_EMAIL}
+    </a>
   </section>
 </BaseLayout>

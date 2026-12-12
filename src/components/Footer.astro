@@ -1,34 +1,65 @@
 ---
 const today = new Date();
-import { Icon } from 'astro-icon/components'
+import { Icon } from 'astro-icon/components';
+import { BLUESKY_URL, CONTACT_EMAIL, GITHUB_URL } from '../consts';
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Sewdohe. Made with ❤️ by hand.
+	<p class="footer-cta">
+		Need a fast website, custom tool, or Linux/IT help?{" "}
+		<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+	</p>
+	<p class="footer-meta">&copy; {today.getFullYear()} Josh (Sewdohe). Built by hand with Astro.</p>
 	<div class="social-links">
-		<a href="https://github.com/sewdohe" target="_blank">
-			<span class="sr-only">Follow me on Github</span>
-			<Icon name="fa-brands:github" size=32 />
+		<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email Josh">
+			<Icon name="fa-solid:envelope" size={24} />
+		</a>
+		<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+			<span class="sr-only">Follow me on GitHub</span>
+			<Icon name="fa6-brands:github" size={24} />
+		</a>
+		<a href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+			<span class="sr-only">Follow me on Bluesky</span>
+			<Icon name="fa6-brands:bluesky" size={24} />
 		</a>
 	</div>
 </footer>
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		color: white;
+		padding: 2.5em 1em 4em 1em;
+		border-top: 1px solid var(--border-subtle);
+		margin-top: 3rem;
+		color: var(--text-secondary);
 		text-align: center;
+		font-size: 0.95rem;
+	}
+	.footer-cta {
+		margin: 0 0 0.5rem 0;
+		color: var(--text-primary);
+	}
+	.footer-cta a {
+		color: var(--crystal-blue);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.footer-meta {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.85rem;
 	}
 	.social-links {
 		display: flex;
 		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
+		gap: 1.25em;
+		margin-top: 1rem;
 	}
 	.social-links a {
 		text-decoration: none;
-		color: white;
+		color: var(--text-secondary);
+		transition: color 0.15s ease;
 	}
 	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+		color: var(--crystal-blue);
 	}
 </style>

@@ -1,114 +1,69 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { CONTACT_EMAIL } from '../../consts';
 
 const projects = (await getCollection('projects')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
+<BaseLayout
+	title="Projects — Josh (Sewdohe)"
+	description="Selected software, web, and self-hosted Linux infrastructure projects built by Josh (Sewdohe)."
+>
+	<section class="mb-8">
+		<h1 class="font-montserrat text-3xl md:text-4xl font-extrabold text-(--text-primary) mb-3">
+			Projects
+		</h1>
+		<p class="text-base text-(--text-secondary) max-w-2xl">
+			Real systems, apps, and infrastructure I've built and run. Want something similar
+			built for your business or team? Email{" "}
+			<a href={`mailto:${CONTACT_EMAIL}`} class="text-(--crystal-blue) underline">
+				{CONTACT_EMAIL}
+			</a>.
+		</p>
+	</section>
+
+	<section>
+		<ul class="grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
+			{
+				projects.map((project) => (
+					<li class="rounded-xl border border-(--border-subtle) bg-(--bg-surface) overflow-hidden transition hover:border-(--crystal-blue)">
+						<a href={`/projects/${project.id}/`} class="block p-5 no-underline h-full">
+							{project.data.heroImage && (
+								<Image
+									width={720}
+									height={360}
+									src={project.data.heroImage}
+									alt={project.data.title}
+									class="w-full h-44 object-cover rounded-lg mb-4"
+								/>
+							)}
+							<div class="text-xs text-(--text-muted) mb-1">
+								<FormattedDate date={project.data.pubDate} />
+							</div>
+							<h2 class="font-montserrat text-xl font-bold text-(--text-primary) mb-2">
+								{project.data.title}
+							</h2>
+							<p class="text-sm text-(--text-secondary) mb-4 leading-relaxed">
+								{project.data.description}
+							</p>
+							{project.data.tags && project.data.tags.length > 0 && (
+								<div class="flex flex-wrap gap-2">
+									{project.data.tags.map((tag) => (
+										<span class="rounded-md bg-(--sumi-ink-3) px-2.5 py-0.5 text-xs font-medium text-(--wave-aqua-2)">
+											{tag}
+										</span>
+									))}
+								</div>
+							)}
+						</a>
+					</li>
+				))
 			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--text-main));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--brand-primary));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						projects.map((project) => (
-							<li>
-								<a href={`/projects/${project.id}/`}>
-									{project.data.heroImage && (
-										<Image width={720} height={360} src={project.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{project.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={project.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+		</ul>
+	</section>
+</BaseLayout>

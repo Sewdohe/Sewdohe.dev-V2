@@ -164,24 +164,26 @@ body {
 }
 
 main {
-  width: 720px;
+  width: 900px;
   max-width: calc(100% - 2em);
   margin: auto;
-  padding: 3em 1em;
+  padding: 2.5em 1em;
 }
 
-strong,
-b {
-  font-weight: 700;
-  color: var(--text-accent);
-}
+@layer base {
+  strong,
+  b {
+    font-weight: 700;
+    color: var(--text-accent);
+  }
 
-a {
-  color: var(--brand-secondary);
-}
+  a {
+    color: var(--brand-secondary);
+  }
 
-a:hover {
-  color: var(--brand-secondary);
+  a:hover {
+    color: var(--crystal-blue);
+  }
 }
 
 
@@ -223,9 +225,9 @@ blockquote {
 
 hr {
   border: none;
-  border-top: 1px solid rgb(var(--border-strong));
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (max-width: 720px) {

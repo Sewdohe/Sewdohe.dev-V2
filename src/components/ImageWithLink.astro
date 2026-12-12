@@ -8,6 +8,7 @@ interface Props {
     description: string;
     heroImage?: ImageMetadata;
     pubDate: Date;
+    tags?: string[];
   };
   type: "blog" | "projects";
   id: string;
@@ -16,15 +17,26 @@ interface Props {
 const { id, type, data } = Astro.props;
 ---
 
-<li class="flex justify-center align-middle">
-  <a href={`/${type}/${id}/`}>
+<li class="rounded-xl border border-(--border-subtle) bg-(--bg-surface) overflow-hidden transition hover:border-(--crystal-blue)">
+  <a href={`/${type}/${id}/`} class="block p-4 no-underline">
     {
       data.heroImage && (
-        <Image width={720} height={360} src={data.heroImage!} alt="" />
+        <Image
+          width={720}
+          height={360}
+          src={data.heroImage}
+          alt={data.title}
+          class="w-full h-40 object-cover rounded-lg mb-3"
+        />
       )
     }
-    <h4 class="text-3xl font-montserrat font-bold text-center">{data.title}</h4>
-    <p class="mt-0 text-(--text-muted) text-sm text-center">
+    <h3 class="text-xl font-montserrat font-bold text-(--text-primary) mb-1">
+      {data.title}
+    </h3>
+    <p class="text-sm text-(--text-secondary) mb-2 leading-snug">
+      {data.description}
+    </p>
+    <p class="mt-0 text-(--text-muted) text-xs">
       <FormattedDate date={data.pubDate} />
     </p>
   </a>

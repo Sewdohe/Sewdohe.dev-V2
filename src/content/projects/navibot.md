@@ -1,17 +1,20 @@
 ---
 title: 'Navibot'
-description: 'Blazing fast, Rust powered Discord bot'
+description: 'High-performance Rust Discord bot engine with hot-reloadable Lua plugins and an interactive terminal dashboard.'
 pubDate: 'Jul 24 2026'
 slug: 'navibot'
 repo: 'https://github.com/Sewdohe/NaviBot'
 heroImage: '../../assets/navibot/navibot1.png'
+tags: ['Rust', 'Lua', 'SQLite', 'TUI']
 ---
 
-![navibot2]('../../assets/navibot/navibot2.png')
+![NaviBot terminal dashboard](../../assets/navibot/navibot2.png)
 
-Navi Engine is a high-performance, enterprise-grade Discord bot framework. It pairs a lightning-fast Rust core with a hot-reloadable Lua plugin system and a built-in Terminal UI (TUI) dashboard.
+## Why I Built It
 
-With Navi, you never have to recompile your Rust binary to add new bot features. Simply write a Lua script, drop it in the `plugins/` directory, and hit reload.
+Most Discord bots force a tradeoff between fast compiled runtimes and quick iteration. **Navi Engine** solves both by pairing a compiled Rust core (`poise`/`serenity`) with a sandboxed, hot-reloadable Lua plugin layer (`mlua`) and a live `ratatui` terminal dashboard.
+
+With Navi, adding or updating bot features requires zero recompilation or downtime: drop a Lua script into `plugins/`, press `r` in the TUI, and the engine reloads live.
 
 ---
 
