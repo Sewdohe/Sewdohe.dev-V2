@@ -1,31 +1,83 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { Icon } from 'astro-icon/components';
 
 type Props = HTMLAttributes<'a'> & {
-  icon?: string;
+  variant?: 'desktop' | 'mobile';
 };
 
-const { href, class: className, icon, ...props } = Astro.props;
+const { href, class: className, variant = 'desktop', ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 ---
 
-<a href={href} class:list={[className, { active: isActive }, "font-montserrat"]} {...props}>
-    {icon && <Icon name={icon} class="block sm:hidden text-xl" />}
-    <span class="hidden sm:inline">
-        <slot />
-    </span>
+<a
+  href={href}
+  aria-current={isActive ? 'page' : undefined}
+  class:list={['nav-link', `nav-link--${variant}`, { active: isActive }, className]}
+  {...props}
+>
+  <slot />
 </a>
 
 <style>
-    a {
-        display: inline-block;
-        text-decoration: none;
-    }
-    a.active {
-        font-weight: bolder;
-        text-decoration: underline;
-    }
+  .nav-link {
+    font-family: var(--font-montserrat), sans-serif;
+    text-decoration: none;
+    transition:
+      color 0.16s ease,
+      background-color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .nav-link--desktop {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    line-height: 1.2;
+  }
+
+  .nav-link--desktop:hover {
+    color: var(--text-primary);
+    background: rgba(49, 50, 68, 0.55);
+  }
+
+  .nav-link--desktop.active {
+    color: var(--ctp-blue);
+    font-weight: 600;
+    background: rgba(137, 180, 250, 0.12);
+    border-color: rgba(137, 180, 250, 0.24);
+  }
+
+  .nav-link--mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+  }
+
+  .nav-link--mobile:hover,
+  .nav-link--mobile:active {
+    color: var(--text-primary);
+    background: rgba(49, 50, 68, 0.6);
+  }
+
+  .nav-link--mobile.active {
+    color: var(--ctp-blue);
+    font-weight: 600;
+    background: rgba(137, 180, 250, 0.13);
+    border-color: rgba(137, 180, 250, 0.26);
+  }
 </style>
